@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAT English Module 3 Practice Exam</title>
+  
+  <!-- Tailwind CSS for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- React and ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  
+  <!-- Babel for parsing JSX in the browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- MathJax Configuration for LaTeX rendering (kept for structural consistency) -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+  
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const MathText = ({ text }) => {
+      const containerRef = useRef(null);
+
+      useEffect(() => {
+        let isCancelled = false;
+
+        const renderMath = () => {
+          if (isCancelled) return;
+          if (containerRef.current) {
+            containerRef.current.textContent = text;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+              window.MathJax.typesetClear([containerRef.current]);
+              window.MathJax.typesetPromise([containerRef.current]).catch((err) => console.log('MathJax error:', err));
+            } else {
+              setTimeout(renderMath, 100);
+            }
+          }
+        };
+
+        renderMath();
+
+        return () => {
+          isCancelled = true;
+        };
+      }, [text]);
+
+      return <span ref={containerRef} />;
+    };
+
+    const passages = {
+      p1: {
+        title: "PASSAGE I: ENVIRONMENTAL SCIENCE & SOIL DEGRADATION",
+        content: "The thin layer of topsoil covering Earth's landmasses is frequently overlooked, yet it remains the foundational, biological engine of terrestrial life. In contemporary ecological assessments, topsoil is often treated as an inert, static substrate that can be endlessly replenished through synthetic nitrogen and artificial inputs. However, this clinical reductionism fundamentally ignores the complex, living microbiome of soil ecosystems. Healthy soil does not exist in a geological vacuum; its structural integrity is entirely contingent upon a delicate, symbiotic web of fungi, bacteria, and decomposing organic matter. Consequently, when intensive agriculture strips these native biological matrices, the soil does not merely lose nutrients; it loses its cohesion. Sterile dust, stripped of its biological binding agents, is highly vulnerable to wind and water erosion, threatening to trigger a systemic agricultural collapse on an unprecedented scale."
+      },
+      p2: {
+        title: "PASSAGE II: THE INDUSTRIAL REVOLUTION AND CRAFTSMANSHIP GUILDS",
+        content: "Prior to the nineteenth century, the production of material goods in Europe was painstakingly shaped by the laborious mechanics of master craftsmanship. Housed primarily within specialized urban guilds, production was slow, highly customized, and exclusively controlled by an elite class of artisans, thereby maintaining a strict monopoly on technical knowledge. The advent of steam-powered mechanized factory systems fundamentally fractured this established social hierarchy. By drastically reducing the cost and time required to reproduce material items, the assembly line catalyzed an unprecedented democratization of possessions across the continent. Factory-made clothes, tools, and household goods, once considered luxury relics of the wealthy, became accessible to the general populace. However, this mechanical shift carried a profound existential tax; it transformed the worker from a highly skilled creator into a generic, interchangeable cog in an automated machine, transforming labor from a proud craft into a sterile task."
+      },
+      p3: {
+        title: "PASSAGE III: UTILITARIANISM VS. DEONTOLOGICAL ETHICS",
+        content: "In the history of moral philosophy, utilitarianism is frequently championed as a paragon of rational, objective optimization. Proponents of this consequentialist framework argue that by evaluating the morality of an action solely on its outcomes—specifically, its capacity to maximize the total happiness of the greatest number of people—we can eliminate the subjective prejudices that plague traditional moral dogmas. However, this mathematical reductionism fundamentally misunderstands the intrinsic, non-negotiable nature of human rights. Moral duties do not exist in a vacuum; they represent a delicate, sacred web of obligations that must never be bartered away for collective convenience. Consequently, if a society decides to sacrifice the fundamental rights of a specific demographic, the utilitarian calculus will inevitably justify this systemic inequity under the guise of the \"greater good.\" Rather than securing justice, pure consequentialism often launders ethical compromises through a veneer of mathematical objectivity. Ultimately, the blind trust placed in utilitarian systems threatens to automate and justify oppression on an unprecedented scale, validating the deontological claim that certain moral boundaries must remain absolute."
+      },
+      p4: {
+        title: "PASSAGE IV: SYNESTHESIA AND SENSORY INTEGRATION",
+        content: "In contemporary cognitive psychology, synesthesia—the neurological phenomenon where stimulation of one sensory pathway leads to automatic, involuntary experiences in a second sensory pathway—is often romanticized as a stroke of pure artistic serendipity, a fortunate genetic accident that turns numbers into colors or sounds into textures. While the initial observation of synesthetes’ unique sensory overlaps is indeed fortuitous, attributing their creative cognitive style solely to luck severely diminishes the rigorous neural processing that governs their daily experience. Synesthesia does not exist in a psychological vacuum; its manifestations are entirely contingent upon the complex, integrated hardwiring of the brain's sensory cortex. It requires an intricate, highly structured neural communication network across brain regions to transform raw sensory signals into a unified, coherent conscious experience. Today, as we explore how the brain constructs reality under varying environmental demands, we must recognize that future cognitive breakthroughs will rely not on waiting for happy neural accidents, but on deliberate, well-funded research into the holistic, systemic nature of sensory integration."
+      }
+    };
+
+    const quizData = [
+      {
+        id: 1,
+        passageId: "p1",
+        text: "Which statement best captures the main idea of the passage?",
+        options: [
+          { id: 'A', text: "Modern intensive agriculture relies entirely on synthetic nitrogen to grow crops." },
+          { id: 'B', text: "Wind and water erosion are the primary geological forces shaping Earth's landmasses." },
+          { id: 'C', text: "Healthy soil is a living biological ecosystem whose destruction threatens agricultural survival." },
+          { id: 'D', text: "Underserved rural farmers must use organic fertilizers to prevent soil collapse." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: This is a Main Idea question. Applying the **\"Bookends\" Rule** (focusing on the first and last sentences): The passage begins by introducing soil as the \"biological engine\" and ends by warning of a \"systemic agricultural collapse on an unprecedented scale\" if these biological matrices are stripped. Choice C accurately captures this main idea. UAT Trap: Option A and D are narrow details found in the middle of the text, not the primary, overarching thesis."
+      },
+      {
+        id: 2,
+        passageId: "p1",
+        text: "As used in the third sentence, the word \"clinical\" most nearly means:",
+        options: [
+          { id: 'A', text: "detached and impersonal" },
+          { id: 'B', text: "medical" },
+          { id: 'C', text: "scientific" },
+          { id: 'D', text: "sanitary" }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: Apply the **\"Blank Substitution\" Shortcut**: Replace \"clinical\" with a blank space: \"...this [BLANK] reductionism fundamentally ignores...\". The author is criticizing how modern ecological assessments treat soil as just a \"static substrate\" to be calculated. The word \"detached and impersonal\" (Option A) perfectly captures this analytical, non-humanistic reductionism."
+      },
+      {
+        id: 3,
+        passageId: "p1",
+        text: "The author mentions \"fungi\" and \"bacteria\" primarily in order to:",
+        options: [
+          { id: 'A', text: "prove that natural soils are hazardous to human health." },
+          { id: 'B', text: "argue that biological life is more important than agricultural yields." },
+          { id: 'C', text: "suggest that synthetic fertilizers are obsolete." },
+          { id: 'D', text: "provide concrete examples of the living components that maintain soil health." }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: Identify why the author mentions these details. The sentence immediately preceding \"fungi\" and \"bacteria\" is: \"its structural integrity is entirely contingent upon a delicate, symbiotic web...\" Fungi and bacteria are named as specific, concrete examples of the biological life that maintains the soil's structural integrity. This matches Option D."
+      },
+      {
+        id: 4,
+        passageId: "p1",
+        text: "As used in the fourth sentence, the word \"contingent\" most nearly means:",
+        options: [
+          { id: 'A', text: "accidental" },
+          { id: 'B', text: "dependent" },
+          { id: 'C', text: "grouped" },
+          { id: 'D', text: "predictable" }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: Apply the **\"Blank Substitution\" Shortcut**: \"its structural integrity is entirely [BLANK] upon a delicate web...\". In this context, the structural integrity relies on or is \"dependent\" (Option B) on the web."
+      },
+      {
+        id: 5,
+        passageId: "p1",
+        text: "The author's tone toward \"clinical reductionism\" can best be described as:",
+        options: [
+          { id: 'A', text: "critical and cautionary" },
+          { id: 'B', text: "objective and indifferent" },
+          { id: 'C', text: "enthusiastic and supportive" },
+          { id: 'D', text: "confused and inquisitive" }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: Spot the \"charged adjectives\" used by the author: \"clinical reductionism,\" \"fundamentally ignores,\" \"sterile dust,\" \"unprecedented scale.\" These words indicate that the author is highly critical of this approach and warning us of a future agricultural collapse (Option A)."
+      },
+      {
+        id: 6,
+        passageId: "p1",
+        text: "What is the primary function of the third sentence (\"However, this clinical reductionism...\") in relation to the preceding sentence?",
+        options: [
+          { id: 'A', text: "It provides a specific example of the claims made earlier." },
+          { id: 'B', text: "It introduces a historical background to contextualize the data." },
+          { id: 'C', text: "It pivots the passage to challenge the widely held belief introduced earlier." },
+          { id: 'D', text: "It summarizes the overall benefits of modern intensive agriculture." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: Look for the \"Pivot Word\" that starts the third sentence: **\"However.\"** This word indicates a direct challenge or reversal of the preceding sentence (which discussed the view that soil is an inert substrate to be endlessly replenished). Thus, it pivots the passage to challenge the widely held belief introduced earlier (Option C)."
+      },
+      {
+        id: 7,
+        passageId: "p1",
+        text: "Which of the following can be inferred about the \"biological matrices\" discussed in the passage?",
+        options: [
+          { id: 'A', text: "They can be easily synthetically manufactured in chemical laboratories." },
+          { id: 'B', text: "They are essential for binding soil particles together and preventing erosion." },
+          { id: 'C', text: "They are more prevalent in subsoil layers than in topsoil." },
+          { id: 'D', text: "They have completely eliminated wind erosion in untouched forests." }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: Locate the evidence. The passage states: \"Consequently, when intensive agriculture strips these native biological matrices, the soil... loses its cohesion. Sterile dust, stripped of its biological binding agents, is highly vulnerable to... erosion.\" This directly supports the inference that these matrices are essential for binding soil particles together (Option B)."
+      },
+      {
+        id: 8,
+        passageId: "p1",
+        text: "The primary purpose of the passage as a whole is to:",
+        options: [
+          { id: 'A', text: "explain the biochemical processes of synthetic nitrogen." },
+          { id: 'B', text: "describe the geological formation of subsoil layers." },
+          { id: 'C', text: "advocate for the deregulation of global agricultural markets." },
+          { id: 'D', text: "critique the sterile reduction of soil to an inert medium and warn of its consequences." }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: Apply the \"Bookends\" rule. The first sentence establishes soil's importance, the third sentence introduces a critique of clinical reductionism, and the final sentence warns of agricultural collapse. Choice D perfectly captures this dual purpose of critique and warning."
+      },
+      {
+        id: 9,
+        passageId: "p1",
+        text: "The author uses words like \"inert\", \"sterile\", and \"collapse\" primarily to:",
+        options: [
+          { id: 'A', text: "inform the reader about neutral scientific classifications." },
+          { id: 'B', text: "entertain the reader with a dramatic narrative." },
+          { id: 'C', text: "persuade the reader of the gravity of soil degradation using charged language." },
+          { id: 'D', text: "outline a detailed, step-by-step agricultural plan." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: The author uses these heavily charged adjectives to persuade the reader of the gravity of soil degradation, evoking caution rather than presenting an objective, detached scientific analysis."
+      },
+      {
+        id: 10,
+        passageId: "p1",
+        text: "According to the passage, sterile dust is highly vulnerable to erosion because it:",
+        options: [
+          { id: 'A', text: "contains too much synthetic nitrogen." },
+          { id: 'B', text: "has been stripped of its organic biological binding agents." },
+          { id: 'C', text: "is located in areas with high wind anomalies." },
+          { id: 'D', text: "consists entirely of microscopic fungi." }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: The passage explicitly states: \"Sterile dust, stripped of its biological binding agents, is highly vulnerable to wind and water erosion.\" This directly supports Option B."
+      },
+      {
+        id: 11,
+        passageId: "p2",
+        text: "Which statement best summarizes the main idea of the passage?",
+        options: [
+          { id: 'A', text: "The transition from guild craftsmanship to factory mechanization democratized goods but devalued individual labor." },
+          { id: 'B', text: "Steam-powered machines were invented to aid the consolidation of wealth." },
+          { id: 'C', text: "Traditional guilds were highly efficient institutions that supported modern worker rights." },
+          { id: 'D', text: "The assembly line was a temporary historical phase that was quickly abandoned." }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: Look at the last sentence: \"...transformed the worker from a highly skilled creator into a generic, interchangeable cog...\" This aligns with Option A, which balances the material democratization (possessions became accessible) with the human cost (worker became an interchangeable cog)."
+      },
+      {
+        id: 12,
+        passageId: "p2",
+        text: "As used in the first sentence, the word \"painstakingly\" most nearly means:",
+        options: [
+          { id: 'A', text: "painfully" },
+          { id: 'B', text: "slowly" },
+          { id: 'C', text: "uselessly" },
+          { id: 'D', text: "meticulously and carefully" }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: In the context of the sentence \"production of material goods... was painstakingly shaped by the laborious mechanics,\" the author is emphasizing how slow and highly detailed the process was. Thus, \"painstakingly\" translates to \"meticulously and carefully\" (Option D)."
+      },
+      {
+        id: 13,
+        passageId: "p2",
+        text: "The author mentions \"clothes, tools, and household goods\" primarily in order to:",
+        options: [
+          { id: 'A', text: "prove that older hand-made items were of much higher quality." },
+          { id: 'B', text: "provide concrete examples of the everyday items that were democratized by factory production." },
+          { id: 'C', text: "argue that consumers should stop purchasing modern mass-produced goods." },
+          { id: 'D', text: "illustrate the specific technical details of steam-powered machines." }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: The sentence immediately preceding \"clothes, tools, and household goods\" states: \"the assembly line catalyzed an unprecedented democratization of possessions.\" The author mentions these specific items to illustrate exactly what daily products became accessible to the general public. This matches Option B."
+      },
+      {
+        id: 14,
+        passageId: "p2",
+        text: "As used in the second paragraph (or middle of the text), the word \"catalyzed\" most nearly means:",
+        options: [
+          { id: 'A', text: "restricted" },
+          { id: 'B', text: "prevented" },
+          { id: 'C', text: "accelerated or triggered" },
+          { id: 'D', text: "evaluated" }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: Replace \"catalyzed\" with a blank: \"the assembly line [BLANK] an unprecedented democratization.\" In this context, the technology triggered or \"accelerated\" the development (Option C)."
+      },
+      {
+        id: 15,
+        passageId: "p2",
+        text: "The author's attitude toward the transition to mechanized factory systems can best be described as:",
+        options: [
+          { id: 'A', text: "analytical and ambivalent, recognizing both material benefits and human costs" },
+          { id: 'B', text: "enthusiastic and celebratory of technological progress" },
+          { id: 'C', text: "hostile and dismissive, demanding a return to manual guilds" },
+          { id: 'D', text: "completely indifferent and objective" }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: The author notes that the assembly line democratized possessions (a positive result) but carried a \"profound existential tax\" by turning workers into \"generic, interchangeable cogs\" (a negative result). This balanced, dual perspective is best described as analytical and ambivalent (Option A)."
+      },
+      {
+        id: 16,
+        passageId: "p2",
+        text: "How does the second part of the text build upon the ideas presented in the first part?",
+        options: [
+          { id: 'A', text: "It provides historical dates to prove the accuracy of the first part." },
+          { id: 'B', text: "It introduces a contrasting viewpoint from a modern factory owner." },
+          { id: 'C', text: "It details the mechanical workings of steam engines." },
+          { id: 'D', text: "It analyzes the profound socioeconomic and existential consequences of the technological shift introduced earlier." }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: The first paragraph establishes the pre-industrial craftsman and guild structure. The second paragraph transitions to the assembly line, exploring the social, cultural, and psychological effects (the workers becoming generic cogs, the democratization of goods). This matches Option D."
+      },
+      {
+        id: 17,
+        passageId: "p2",
+        text: "Which of the following can be inferred about the \"specialized urban guilds\" discussed in the passage?",
+        options: [
+          { id: 'A', text: "They were early forms of modern public schools." },
+          { id: 'B', text: "They were highly supportive of automated machinery." },
+          { id: 'C', text: "They maintained strict control over technical knowledge to protect their economic monopoly." },
+          { id: 'D', text: "They primarily produced agricultural products." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: The passage explicitly states that guilds were \"exclusively controlled by an elite class of artisans, thereby maintaining a strict monopoly on technical knowledge.\" This directly supports the inference in Option C."
+      },
+      {
+        id: 18,
+        passageId: "p2",
+        text: "In the final sentence of the text, the word \"sterile\" most nearly means:",
+        options: [
+          { id: 'A', text: "disinfected" },
+          { id: 'B', text: "devoid of creativity or personal meaning" },
+          { id: 'C', text: "physically demanding" },
+          { id: 'D', text: "chemical-intensive" }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: Replace \"sterile\" with a blank: \"transforming labor from a proud craft into a [BLANK] task.\" Since the previous clause discusses the worker becoming a \"generic, interchangeable cog in an automated machine,\" the word \"sterile\" refers to a task that is \"devoid of creativity or personal meaning\" (Option B)."
+      },
+      {
+        id: 19,
+        passageId: "p2",
+        text: "According to the passage, how did the assembly line affect material possessions?",
+        options: [
+          { id: 'A', text: "It made them accessible to the general populace by reducing manufacturing time and costs." },
+          { id: 'B', text: "It restricted their supply to the wealthy clerical elite." },
+          { id: 'C', text: "It made them more structurally complex and durable." },
+          { id: 'D', text: "It forced consumers to trade agricultural products for them." }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: The passage states: \"By drastically reducing the cost and time required to reproduce material items, the assembly line catalyzed an unprecedented democratization of possessions... clothes, tools, and household goods... became accessible.\" This matches Option A."
+      },
+      {
+        id: 20,
+        passageId: "p2",
+        text: "The primary purpose of the passage as a whole is to:",
+        options: [
+          { id: 'A', text: "defending the economic monopolies of pre-industrial guilds." },
+          { id: 'B', text: "explain the scientific principles of steam engines." },
+          { id: 'C', text: "advocate for a complete return to hand-made goods." },
+          { id: 'D', text: "analyze the historical shift from craftsmanship to mass production and its dual impact." }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: Apply the \"Bookends\" rule. The first paragraph establishes the craftsman \"before\" state, and the second paragraph details the assembly line \"after\" state, analyzing both its helpful material democratization and its harmful human labor devaluing. This is summarized in Option D."
+      },
+      
+      {
+        id: 21,
+        passageId: "p3",
+        text: "Which statement best captures the main idea of the passage?",
+        options: [
+          { id: 'A', text: "Utilitarianism is the only valid and logical moral system for modern governments." },
+          { id: 'B', text: "Deontological ethics are completely outdated and should be replaced by mathematical calculations." },
+          { id: 'C', text: "Pure utilitarianism is a dangerous reductionism that can justify systemic injustice under the guise of the greater good." },
+          { id: 'D', text: "Human rights are subjective concepts with no basis in history." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: Applying the \"Bookends\" Rule: The first sentence introduces utilitarianism as a \"paragon of rational, objective optimization,\" while the final sentence warns that it \"threatens to automate and justify oppression on an unprecedented scale, validating the deontological claim...\" Choice C accurately captures this main idea."
+      },
+      {
+        id: 22,
+        passageId: "p3",
+        text: "As used in the first sentence, the word \"paragon\" most nearly means:",
+        options: [
+          { id: 'A', text: "critic" },
+          { id: 'B', text: "perfect model or example" },
+          { id: 'C', text: "opponent" },
+          { id: 'D', text: "theoretical construct" }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: Replace \"paragon\" with a blank: \"utilitarianism is frequently championed as a [BLANK] of rational, objective optimization.\" In this context, \"paragon\" refers to a \"perfect model or example\" (Option B)."
+      },
+      {
+        id: 23,
+        passageId: "p3",
+        text: "The author mentions \"maximizing the total happiness of the greatest number\" primarily in order to:",
+        options: [
+          { id: 'A', text: "define the core principle of the utilitarian consequentialist framework." },
+          { id: 'B', text: "argue that most people are naturally unhappy." },
+          { id: 'C', text: "prove that governments are bad at economic planning." },
+          { id: 'D', text: "suggest that deontological ethics are too selfish." }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: The sentence immediately preceding this phrase is: \"Proponents of this consequentialist framework argue that by evaluating the morality of an action solely on its outcomes...\" The author mentions \"maximizing total happiness\" to define the core criteria used in the utilitarian framework. This matches Option A."
+      },
+      {
+        id: 24,
+        passageId: "p3",
+        text: "In the second paragraph (or middle of the text), the word \"vacuum\" most nearly means:",
+        options: [
+          { id: 'A', text: "physical empty space" },
+          { id: 'B', text: "suction device" },
+          { id: 'C', text: "state of complete isolation" },
+          { id: 'D', text: "isolation from moral or social context" }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: Replace \"vacuum\" with a blank: \"Moral duties do not exist in a [BLANK]...\". In this philosophical context, the author is explaining that moral duties are tied to a complex, social \"web of obligations,\" meaning they do not exist in \"isolation from moral or social context\" (Option D)."
+      },
+      {
+        id: 25,
+        passageId: "p3",
+        text: "The author's tone toward \"utilitarian systems\" is best described as:",
+        options: [
+          { id: 'A', text: "enthusiastic and supportive" },
+          { id: 'B', text: "objective and indifferent" },
+          { id: 'C', text: "skeptical and cautionary" },
+          { id: 'D', text: "mild and amused" }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: Look at the \"charged adjectives\" used by the author: \"mathematical reductionism,\" \"launders ethical compromises,\" \"blind trust,\" \"threatens to automate and justify oppression.\" These words indicate a highly skeptical, cautionary tone (Option C)."
+      },
+      {
+        id: 26,
+        passageId: "p3",
+        text: "What is the primary function of the third sentence (\"However, this mathematical reductionism...\") in relation to the first two sentences?",
+        options: [
+          { id: 'A', text: "It provides a specific example of the claims made in the first two sentences." },
+          { id: 'B', text: "It pivots the passage to challenge the utilitarian assumption introduced earlier." },
+          { id: 'C', text: "It concludes the passage by validating the utilitarian calculus." },
+          { id: 'D', text: "It introduces a historical background to contextualize the debate." }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: The first two sentences introduce utilitarianism and its positive claim of objective optimization. The third sentence starts with the \"Pivot Word\" **\"However,\"** which signals a direct reversal or challenge. This matches Option B."
+      },
+      {
+        id: 27,
+        passageId: "p3",
+        text: "Which of the following can be inferred about the \"deontological claim\" discussed in the passage?",
+        options: [
+          { id: 'A', text: "It asserts that certain moral boundaries and human rights must remain absolute and non-negotiable." },
+          { id: 'B', text: "It relies on mathematical calculation to determine right and wrong." },
+          { id: 'C', text: "It has been completely replaced by modern computer algorithms." },
+          { id: 'D', text: "It is primarily concerned with maximizing economic efficiency." }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: Locate the evidence. The final sentence states that the danger of utilitarian oppression validates \"the deontological claim that certain moral boundaries must remain absolute.\" This directly supports Option A."
+      },
+      {
+        id: 28,
+        passageId: "p3",
+        text: "As used in the second paragraph, the word \"launder\" most nearly means:",
+        options: [
+          { id: 'A', text: "clean and wash" },
+          { id: 'B', text: "invest" },
+          { id: 'C', text: "conceal the true origin of" },
+          { id: 'D', text: "disguise or make acceptable" }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: Replace \"launders\" with a blank: \"consequentialism often [BLANK] ethical compromises through a veneer of mathematical objectivity.\" In this context, the mathematical appearance is used to make ethical compromises look acceptable and clean. Thus, \"launder\" means to \"disguise or make acceptable\" (Option D)."
+      },
+      {
+        id: 29,
+        passageId: "p3",
+        text: "According to the passage, why can utilitarianism be used to justify systemic inequity?",
+        options: [
+          { id: 'A', text: "Because it relies on old, pre-industrial religious dogmas." },
+          { id: 'B', text: "Because its creators did not understand basic mathematics." },
+          { id: 'C', text: "Because it evaluates actions solely on their outcomes, potentially sacrificing minority rights for the majority's convenience." },
+          { id: 'D', text: "Because it completely ignores the concept of the greater good." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: The passage explicitly states: \"if a society decides to sacrifice the fundamental rights of a specific demographic, the utilitarian calculus will inevitably justify this systemic inequity under the guise of the 'greater good.'\" This matches Option C."
+      },
+      {
+        id: 30,
+        passageId: "p3",
+        text: "The primary purpose of the passage as a whole is to:",
+        options: [
+          { id: 'A', text: "advocate for the adoption of utilitarian tax structures." },
+          { id: 'B', text: "critique the utilitarian consequentialist framework and defend the necessity of absolute moral boundaries." },
+          { id: 'C', text: "explain the history of Socratic philosophy in ancient Greece." },
+          { id: 'D', text: "prove that all moral philosophies are equally subjective and flawed." }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: Apply the \"Bookends\" rule. The first paragraph introduces the utilitarian concept, and the second paragraph critiques its reductionist nature, warning of how it can justify oppression and defending absolute moral boundaries. This is summarized in Option B."
+      },
+      {
+        id: 31,
+        passageId: "p4",
+        text: "Which statement best captures the main idea of the passage?",
+        options: [
+          { id: 'A', text: "Synesthesia is a highly structured neurological phenomenon that can only be understood through systematic research on sensory integration." },
+          { id: 'B', text: "Synesthesia is an accidental genetic mutation that has no practical scientific value." },
+          { id: 'C', text: "Most artistic geniuses are synesthetes who rely on serendipity to create masterpieces." },
+          { id: 'D', text: "Cognitive psychology has completely replaced neuroscience in modern research labs." }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: Apply the \"Bookends\" Rule. The first sentence introduces synesthesia and notes it is often romanticized, while the final sentence concludes that \"future cognitive breakthroughs will rely not on waiting for happy neural accidents, but on deliberate, well-funded research into the holistic, systemic nature of sensory integration.\" Choice A captures this perfectly."
+      },
+      {
+        id: 32,
+        passageId: "p4",
+        text: "In the first sentence, the word \"serendipity\" most nearly means:",
+        options: [
+          { id: 'A', text: "preparation" },
+          { id: 'B', text: "intelligence" },
+          { id: 'C', text: "calculated success" },
+          { id: 'D', text: "fortunate accident" }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: Replace \"serendipity\" with a blank: \"romanticized as a stroke of pure artistic [BLANK], a fortunate genetic accident...\". In this context, \"serendipity\" means a \"fortunate accident\" (Option D)."
+      },
+      {
+        id: 33,
+        passageId: "p4",
+        text: "The author's attitude toward the \"romanticized\" story of synesthesia is one of:",
+        options: [
+          { id: 'A', text: "outrage that the scientific facts have been entirely ignored." },
+          { id: 'B', text: "mild critique, noting that it overshadows the complex neural processing required." },
+          { id: 'C', text: "complete indifference and objective detachment." },
+          { id: 'D', text: "total agreement with the public perception of creative luck." }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: Spot the \"charged adjectives\": the author calls the public view \"romanticized\" and warns that attributing the phenomenon solely to luck \"severely diminishes the rigorous neural processing.\" This represents a mild, measured critique (Option B)."
+      },
+      {
+        id: 34,
+        passageId: "p4",
+        text: "In the second sentence, the word \"fortuitous\" most nearly means:",
+        options: [
+          { id: 'A', text: "accidental and fortunate" },
+          { id: 'B', text: "planned and calculated" },
+          { id: 'C', text: "dangerous" },
+          { id: 'D', text: "highly complicated" }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: Replace \"fortuitous\" with a blank: \"While the initial observation... was indeed [BLANK]...\". Since the previous sentence established that it is viewed as a \"fortunate genetic accident,\" \"fortuitous\" means \"accidental and fortunate\" (Option A)."
+      },
+      {
+        id: 35,
+        passageId: "p4",
+        text: "Which of the following can be inferred about the \"neural communication network\" discussed in the passage?",
+        options: [
+          { id: 'A', text: "It only develops in individuals who are trained as classical artists." },
+          { id: 'B', text: "It is highly simple and operates independently of other brain regions." },
+          { id: 'C', text: "It is responsible for organizing separate sensory inputs into a cohesive conscious experience." },
+          { id: 'D', text: "It is an artificial network built using modern computer chips." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: Locate the evidence. The fourth sentence states: \"It requires an intricate, highly structured neural communication network... to transform raw sensory signals into a unified, coherent conscious experience.\" This supports the inference in Option C."
+      },
+      {
+        id: 36,
+        passageId: "p4",
+        text: "What is the primary function of the final sentence (\"Today, as we explore...\")?",
+        options: [
+          { id: 'A', text: "To introduce a completely new, unrelated topic for a subsequent paragraph." },
+          { id: 'B', text: "To summarize the exact chemical composition of synesthetes' brains." },
+          { id: 'C', text: "To criticize modern cognitive psychologists for being lazy." },
+          { id: 'D', text: "To apply the scientific lesson of synesthesia to a larger call for deliberate, systematic research on sensory integration." }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: The final sentence starts with \"Today,\" pivoting from the internal mechanics of synesthesia to apply its larger scientific lesson as a call for structured research on sensory integration (Option D)."
+      },
+      {
+        id: 37,
+        passageId: "p4",
+        text: "According to the passage, synesthesia occurs when:",
+        options: [
+          { id: 'A', text: "a person loses one of their five primary senses." },
+          { id: 'B', text: "a patient has severe blockages in their hepatic system." },
+          { id: 'C', text: "stimulation of one sensory pathway triggers an automatic experience in another." },
+          { id: 'D', text: "a student memorizes too many facts under extreme time constraints." }
+        ],
+        correctAnswer: 'C',
+        explanation: "Step-by-Step Breakdown: The first sentence defines synesthesia as: \"the neurological phenomenon where stimulation of one sensory pathway leads to automatic, involuntary experiences in a second sensory pathway.\" This matches Option C."
+      },
+      {
+        id: 38,
+        passageId: "p4",
+        text: "As used in the second paragraph (or middle of the text), the word \"contingent\" most nearly means:",
+        options: [
+          { id: 'A', text: "accidental" },
+          { id: 'B', text: "dependent" },
+          { id: 'C', text: "grouped" },
+          { id: 'D', text: "temporary" }
+        ],
+        correctAnswer: 'B',
+        explanation: "Step-by-Step Breakdown: Replace \"contingent\" with a blank: \"its manifestations are entirely [BLANK] upon the complex, integrated hardwiring...\". In this context, synesthesia relies or is \"dependent\" (Option B) on the hardwiring."
+      },
+      {
+        id: 39,
+        passageId: "p4",
+        text: "The author uses the analogy of \"numbers into colors or sounds into textures\" primarily to:",
+        options: [
+          { id: 'A', text: "illustrate the specific types of sensory overlaps that synesthetes experience." },
+          { id: 'B', text: "prove that mathematics and music are the only artistic fields." },
+          { id: 'C', text: "show that synesthesia is more common than standard color-blindness." },
+          { id: 'D', text: "criticize the public's lack of interest in complex sciences." }
+        ],
+        correctAnswer: 'A',
+        explanation: "Step-by-Step Breakdown: The author uses the description of \"turning numbers into colors or sounds into textures\" to illustrate the specific, concrete ways in which sensory overlaps manifest in synesthetes. This matches Option A."
+      },
+      {
+        id: 40,
+        passageId: "p4",
+        text: "The primary purpose of the passage as a whole is to:",
+        options: [
+          { id: 'A', text: "promote commercial brain-training software for synesthetes." },
+          { id: 'B', text: "argue that synesthesia is an evolutionary mutation that will eventually disappear." },
+          { id: 'C', text: "explain the exact surgical techniques used to cure sensory overlaps." },
+          { id: 'D', text: "critique the romanticized view of synesthesia and argue for a structured, systemic scientific approach to sensory integration." }
+        ],
+        correctAnswer: 'D',
+        explanation: "Step-by-Step Breakdown: Apply the \"Bookends\" rule. The passage begins by critiquing the romanticized view of synesthesia, and ends by arguing that we must treat it as a highly structured neurological phenomenon requiring systematic research on sensory integration. This matches Option D."
+      }
+    ];
+
+    function App() {
+      const [currentIndex, setCurrentIndex] = useState(0);
+      const [answers, setAnswers] = useState({});
+      const [flagged, setFlagged] = useState({});
+      const [isSubmitted, setIsSubmitted] = useState(false);
+      const [score, setScore] = useState(0);
+      
+      const [showResetModal, setShowResetModal] = useState(false);
+
+      // Advanced Timer Log States (Hr, Min, Sec)
+      const [inputHours, setInputHours] = useState(0);
+      const [inputMinutes, setInputMinutes] = useState(0);
+      const [inputSeconds, setInputSeconds] = useState(0);
+      const [timeLeft, setTimeLeft] = useState(0);
+      const [timerStatus, setTimerStatus] = useState('idle'); // 'idle' | 'running' | 'paused' | 'finished'
+      const [isTimerHidden, setIsTimerHidden] = useState(false);
+
+      // Passage Expansion State
+      const [isPassageExpanded, setIsPassageExpanded] = useState(true);
+      const prevPassageIdRef = useRef(null);
+
+      // Sync timeLeft when user adjusts dropdowns
+      useEffect(() => {
+        if (timerStatus === 'idle') {
+          setTimeLeft((inputHours * 3600) + (inputMinutes * 60) + inputSeconds);
+        }
+      }, [inputHours, inputMinutes, inputSeconds, timerStatus]);
+
+      // Countdown Interval Effect
+      useEffect(() => {
+        let interval = null;
+        if (timerStatus === 'running' && timeLeft > 0) {
+          interval = setInterval(() => {
+            setTimeLeft((prev) => prev - 1);
+          }, 1000);
+        } else if (timeLeft === 0 && timerStatus === 'running') {
+          setTimerStatus('finished');
+          handleSubmit(); 
+        }
+        return () => {
+          if (interval) clearInterval(interval);
+        };
+      }, [timerStatus, timeLeft]);
+
+      // Scroll to top and auto-expand passage when moving to a new passage
+      useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        const currentPassageId = quizData[currentIndex]?.passageId;
+        if (currentPassageId && currentPassageId !== prevPassageIdRef.current) {
+          setIsPassageExpanded(true); // Automatically open passage when viewing a new one
+          prevPassageIdRef.current = currentPassageId;
+        }
+      }, [currentIndex, isSubmitted]);
+
+      // Timer Controls
+      const startTimer = () => {
+        if (timeLeft > 0) {
+          setTimerStatus('running');
+        }
+      };
+
+      const pauseTimer = () => {
+        setTimerStatus('paused');
+      };
+
+      const resumeTimer = () => {
+        setTimerStatus('running');
+      };
+
+      const formatTime = (seconds) => {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+        return `${h < 10 ? '0' : ''}${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+      };
+
+      const handleOptionSelect = (questionId, optionId) => {
+        if (isSubmitted) return;
+        setAnswers({
+          ...answers,
+          [questionId]: optionId
+        });
+      };
+
+      const clearSelection = (questionId) => {
+        if (isSubmitted) return;
+        const newAnswers = { ...answers };
+        delete newAnswers[questionId];
+        setAnswers(newAnswers);
+      };
+
+      const toggleFlag = (questionId) => {
+        setFlagged({
+          ...flagged,
+          [questionId]: !flagged[questionId]
+        });
+      };
+
+      const handleNext = () => {
+        if (currentIndex < quizData.length - 1) {
+          setCurrentIndex(currentIndex + 1);
+        }
+      };
+
+      const handlePrev = () => {
+        if (currentIndex > 0) {
+          setCurrentIndex(currentIndex - 1);
+        }
+      };
+
+      const handleSubmit = () => {
+        let currentScore = 0;
+        quizData.forEach(q => {
+          if (answers[q.id] === q.correctAnswer) {
+            currentScore += 1;
+          }
+        });
+        setScore(currentScore);
+        setIsSubmitted(true);
+        if (timerStatus === 'running' || timerStatus === 'paused') {
+            setTimerStatus('finished');
+        }
+      };
+
+      const handleReset = () => {
+        setAnswers({});
+        setFlagged({});
+        setIsSubmitted(false);
+        setScore(0);
+        setCurrentIndex(0);
+        setShowResetModal(false);
+        setTimerStatus('idle');
+      };
+
+      const question = quizData[currentIndex];
+
+      return (
+        <div className="min-h-screen py-4 px-4 sm:px-6 lg:px-8 relative">
+
+          {showResetModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity">
+              <div className="bg-white rounded-lg shadow-xl p-6 max-w-sm w-full mx-4 animate-fade-in-up">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Retake Exam?</h3>
+                <p className="text-gray-600 mb-6">Are you sure you want to retake the exam? All your current progress and score will be lost.</p>
+                <div className="flex justify-end gap-3">
+                  <button 
+                    onClick={() => setShowResetModal(false)}
+                    className="px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors font-medium"
+                  >
+                    Cancel
+                  </button>
+                  <button 
+                    onClick={handleReset}
+                    className="px-4 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors font-medium"
+                  >
+                    Yes, Retake
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="max-w-7xl mx-auto">
+            
+            {/* Timer Overlay */}
+            <div className="fixed bottom-6 right-6 sm:top-6 sm:right-8 sm:bottom-auto z-50 flex-shrink-0">
+              {isTimerHidden ? (
+                <button
+                  onClick={() => setIsTimerHidden(false)}
+                  className="flex items-center justify-center w-10 h-10 bg-white text-gray-400 hover:text-gray-700 rounded-full shadow-md border border-gray-200 transition-colors focus:outline-none"
+                  title="Show Timer"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </button>
+              ) : (
+                <div className="bg-white rounded-full border border-gray-200 shadow-md py-1.5 px-3 flex items-center gap-3">
+                  <button onClick={() => setIsTimerHidden(true)} className="text-gray-400 hover:text-gray-700 transition-colors focus:outline-none" title="Hide Timer">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  </button>
+                  
+                  {timerStatus === 'idle' && !isSubmitted ? (
+                    <div className="flex items-center text-sm font-mono text-gray-700 font-medium">
+                      <select value={inputHours} onChange={(e) => setInputHours(Number(e.target.value))} className="appearance-none bg-transparent outline-none cursor-pointer text-center w-6 hover:text-blue-600 transition-colors">
+                        {[...Array(13).keys()].map(h => <option key={h} value={h}>{String(h).padStart(2, '0')}</option>)}
+                      </select>
+                      <span>:</span>
+                      <select value={inputMinutes} onChange={(e) => setInputMinutes(Number(e.target.value))} className="appearance-none bg-transparent outline-none cursor-pointer text-center w-6 hover:text-blue-600 transition-colors">
+                        {[...Array(60).keys()].map(m => <option key={m} value={m}>{String(m).padStart(2, '0')}</option>)}
+                      </select>
+                      <span>:</span>
+                      <select value={inputSeconds} onChange={(e) => setInputSeconds(Number(e.target.value))} className="appearance-none bg-transparent outline-none cursor-pointer text-center w-6 hover:text-blue-600 transition-colors">
+                        {[...Array(60).keys()].map(s => <option key={s} value={s}>{String(s).padStart(2, '0')}</option>)}
+                      </select>
+                    </div>
+                  ) : (
+                    <div className={`font-mono font-bold text-base tracking-wider ${timeLeft <= 60 && timerStatus === 'running' ? 'text-red-600 animate-pulse' : 'text-gray-800'}`}>
+                      {formatTime(timeLeft)}
+                    </div>
+                  )}
+
+                  {!isSubmitted && (
+                    <div className="flex items-center pl-1 border-l border-gray-200">
+                      {timerStatus === 'idle' && (
+                        <button onClick={startTimer} disabled={timeLeft === 0} className={`p-1 ml-1 rounded-full transition-colors focus:outline-none ${timeLeft === 0 ? 'text-gray-300 cursor-not-allowed' : 'text-green-600 hover:bg-green-50'}`} title="Start">
+                          <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" /></svg>
+                        </button>
+                      )}
+                      {timerStatus === 'running' && (
+                        <button onClick={pauseTimer} className="p-1 ml-1 rounded-full text-amber-500 hover:bg-amber-50 transition-colors focus:outline-none" title="Pause">
+                          <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" /></svg>
+                        </button>
+                      )}
+                      {timerStatus === 'paused' && (
+                        <button onClick={resumeTimer} className="p-1 ml-1 rounded-full text-blue-500 hover:bg-blue-50 transition-colors focus:outline-none" title="Resume">
+                          <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" /></svg>
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <header className="mb-4 text-center mt-2">
+              <h1 className="text-3xl sm:text-4xl font-bold text-[#111827] mb-1">UAT English Practice Exam</h1>
+              <p className="text-gray-500 text-sm sm:text-base">Module 3: Complex Comprehension (40 Questions)</p>
+            </header>
+
+            <div className="flex flex-col lg:flex-row gap-6 relative">
+              
+              {}
+              <aside className="w-full lg:w-72 shrink-0 lg:sticky lg:top-6 h-fit bg-white rounded-lg border border-gray-200 shadow-sm p-4 order-2 lg:order-1">
+                <h3 className="text-lg font-bold text-gray-900 mb-3 border-b pb-2">Questions Grid</h3>
+                
+                <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-5 gap-2 mb-6 pr-2 pb-2 max-h-[300px] overflow-y-auto custom-scrollbar">
+                  {quizData.map((q, index) => {
+                    const isAnswered = !!answers[q.id];
+                    const isFlagged = !!flagged[q.id];
+                    const isActive = currentIndex === index;
+                    
+                    let bgClass = "bg-white text-gray-600 border-gray-300 hover:bg-gray-50";
+
+                    if (isSubmitted) {
+                      if (!answers[q.id]) {
+                        bgClass = "bg-gray-100 text-gray-500 border-gray-300"; // Unanswered
+                      } else if (answers[q.id] === q.correctAnswer) {
+                        bgClass = "bg-green-100 text-green-800 border-green-400"; // Correct
+                      } else {
+                        bgClass = "bg-red-100 text-red-800 border-red-400"; // Incorrect
+                      }
+                    } else if (isAnswered) {
+                      bgClass = "bg-blue-100 text-blue-800 border-blue-300"; // Answered but not submitted
+                    }
+                    
+                    return (
+                      <button 
+                        onClick={() => setCurrentIndex(index)}
+                        key={q.id} 
+                        className={`
+                          relative flex items-center justify-center py-2 px-1 text-xs sm:text-sm font-medium rounded border transition-colors
+                          ${bgClass}
+                          ${isActive ? 'ring-2 ring-blue-500 ring-offset-1' : ''}
+                        `}
+                      >
+                        {q.id}
+                        
+                        {isFlagged && (
+                          <div className="absolute top-0 right-0 w-0 h-0 border-t-[10px] border-l-[10px] border-t-red-500 border-l-transparent rounded-tr-[3px]"></div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {!isSubmitted ? (
+                  <div className="flex flex-col gap-3">
+                    <div className="text-sm text-gray-600 mb-1">
+                      Answered: <span className="font-bold">{Object.keys(answers).length}</span> / {quizData.length}
+                    </div>
+                    <button
+                      onClick={handleSubmit}
+                      className="w-full px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors shadow-sm"
+                    >
+                      Submit Exam
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    <div className="text-sm mb-1">
+                      Final Score: <span className={`font-bold ${score >= quizData.length * 0.8 ? 'text-green-600' : score >= quizData.length * 0.5 ? 'text-yellow-600' : 'text-red-600'}`}>{score}</span> / {quizData.length}
+                    </div>
+                    <button
+                      onClick={() => setShowResetModal(true)}
+                      className="w-full px-4 py-2 bg-gray-200 text-gray-800 font-medium rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors"
+                    >
+                      Retake Exam
+                    </button>
+                  </div>
+                )}
+              </aside>
+
+              {}
+              <main className="flex-1 order-1 lg:order-2">
+                <div className="bg-[#f8f9fa] border border-gray-200 rounded-lg p-5 sm:p-8 shadow-sm min-h-[400px] flex flex-col">
+                  
+                  {/* Reading Passage Block */}
+                  {question.passageId && (
+                    <div className="mb-6 bg-white border border-gray-300 rounded-lg shadow-sm overflow-hidden transition-all duration-300">
+                      <div 
+                        className="bg-blue-50 px-4 py-3 border-b border-gray-200 flex justify-between items-center cursor-pointer hover:bg-blue-100/50 transition-colors" 
+                        onClick={() => setIsPassageExpanded(!isPassageExpanded)}
+                      >
+                        <h3 className="font-bold text-blue-900 text-sm sm:text-base truncate mr-3">
+                          {passages[question.passageId].title}
+                        </h3>
+                        <button className="text-blue-700 text-sm font-medium focus:outline-none whitespace-nowrap flex items-center gap-1 shrink-0">
+                          {isPassageExpanded ? (
+                            <>Hide Passage <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 15l7-7 7 7"></path></svg></>
+                          ) : (
+                            <>Show Passage <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg></>
+                          )}
+                        </button>
+                      </div>
+                      {isPassageExpanded && (
+                        <div className="p-4 sm:p-5 text-gray-800 leading-relaxed text-sm sm:text-base bg-white">
+                          {passages[question.passageId].content}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="mb-5 flex justify-between items-start gap-4">
+                    <div>
+                      <h2 className="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Question {currentIndex + 1} of {quizData.length}</h2>
+                      <p className="text-gray-900 text-lg sm:text-xl whitespace-pre-wrap leading-relaxed">
+                        <span className="font-bold mr-2">{question.id}.</span>
+                        <MathText text={question.text} />
+                      </p>
+                    </div>
+                    
+                    <button 
+                      onClick={() => toggleFlag(question.id)}
+                      className="p-1.5 rounded-md hover:bg-gray-200 transition-colors shrink-0 group"
+                      title={flagged[question.id] ? "Unflag Question" : "Flag Question"}
+                    >
+                      <svg 
+                        className={`w-7 h-7 transition-colors ${flagged[question.id] ? "text-red-500 fill-red-500" : "text-gray-400 group-hover:text-gray-600 fill-none"}`}
+                        viewBox="0 0 24 24" 
+                        stroke="currentColor" 
+                        strokeWidth="2"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div className="space-y-4 pl-0 sm:pl-6 flex-grow">
+                    {question.options.map((option) => {
+                      const isSelected = answers[question.id] === option.id;
+                      const isCorrect = option.id === question.correctAnswer;
+                      const showCorrect = isSubmitted && isCorrect;
+                      const showIncorrect = isSubmitted && isSelected && !isCorrect;
+
+                      let labelClass = "flex items-start p-3 border rounded-lg transition-colors cursor-pointer group";
+                      let textClass = "ml-3 text-gray-700 leading-relaxed text-base mt-0.5";
+                      
+                      if (showCorrect) {
+                        labelClass += " bg-green-50 border-green-300";
+                        textClass = "ml-3 text-green-800 font-medium leading-relaxed text-base mt-0.5";
+                      } else if (showIncorrect) {
+                        labelClass += " bg-red-50 border-red-300";
+                        textClass = "ml-3 text-red-800 font-medium leading-relaxed text-base mt-0.5";
+                      } else if (isSelected) {
+                        labelClass += " bg-blue-50 border-blue-300";
+                      } else if (!isSubmitted) {
+                        labelClass += " bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300";
+                      } else {
+                        labelClass += " bg-gray-50 border-gray-200 opacity-60 cursor-not-allowed";
+                      }
+
+                      return (
+                        <label key={option.id} className={labelClass}>
+                          <div className="flex items-center h-6 mt-0.5">
+                            <input
+                              type="radio"
+                              name={`question-${question.id}`}
+                              value={option.id}
+                              checked={isSelected}
+                              onChange={() => handleOptionSelect(question.id, option.id)}
+                              disabled={isSubmitted}
+                              className={`w-5 h-5 text-blue-600 bg-white border-gray-300 focus:ring-blue-500 cursor-pointer ${isSubmitted ? 'cursor-not-allowed opacity-70' : ''}`}
+                            />
+                          </div>
+                          <span className={textClass}>
+                            <span className="font-semibold mr-1">{option.id}.</span> <MathText text={option.text} />
+                          </span>
+                          
+                          <div className="ml-auto pl-2 flex items-center h-6 shrink-0 mt-0.5">
+                            {showCorrect && (
+                              <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+                            )}
+                            {showIncorrect && (
+                              <svg className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            )}
+                          </div>
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  {!isSubmitted && answers[question.id] && (
+                    <div className="pl-0 sm:pl-6 mt-4">
+                      <button 
+                        onClick={() => clearSelection(question.id)}
+                        className="text-sm text-gray-500 hover:text-gray-800 font-medium flex items-center gap-1 transition-colors"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        Clear Choice
+                      </button>
+                    </div>
+                  )}
+
+                  {}
+                  {isSubmitted && (
+                    <div className={`mt-8 p-5 rounded-lg shadow-sm ${answers[question.id] === question.correctAnswer ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
+                      <h4 className="font-bold text-base mb-2 flex items-center gap-2">
+                        {answers[question.id] === question.correctAnswer ? (
+                          <><span className="text-green-600 text-xl">✓</span> <span className="text-green-900">Correct</span></>
+                        ) : (
+                          <><span className="text-red-600 text-xl">✗</span> <span className="text-red-900">Incorrect</span></>
+                        )} 
+                        <span className="font-normal text-gray-600 text-sm ml-2">
+                          (Correct Answer: {question.correctAnswer})
+                        </span>
+                      </h4>
+                      <p className="text-gray-800 text-base leading-relaxed">
+                        <span className="font-semibold block mb-1">Explanation:</span> 
+                        <MathText text={question.explanation} />
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="flex justify-between items-center mt-10 pt-5 border-t border-gray-200">
+                    <button 
+                      onClick={handlePrev} 
+                      disabled={currentIndex === 0}
+                      className={`px-5 py-2.5 font-medium rounded-lg transition-colors flex items-center gap-2 ${currentIndex === 0 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 shadow-sm'}`}
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
+                      Previous
+                    </button>
+                    
+                    {!isSubmitted && currentIndex === quizData.length - 1 ? (
+                      <button 
+                        onClick={handleSubmit} 
+                        className="px-8 py-2.5 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors shadow-sm"
+                      >
+                        Submit Exam
+                      </button>
+                    ) : (
+                      <button 
+                        onClick={handleNext} 
+                        disabled={currentIndex === quizData.length - 1}
+                        className={`px-5 py-2.5 font-medium rounded-lg transition-colors flex items-center gap-2 ${currentIndex === quizData.length - 1 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm'}`}
+                      >
+                        Next
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path></svg>
+                      </button>
+                    )}
+                  </div>
+
+                </div>
+              </main>
+              
+            </div>
+          </div>
+          
+          <style dangerouslySetInnerHTML={{__html: `
+            .animate-fade-in-up {
+              animation: fadeInUp 0.3s ease-out forwards;
+            }
+            @keyframes fadeInUp {
+              from { opacity: 0; transform: translateY(10px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+            .custom-scrollbar::-webkit-scrollbar {
+              width: 6px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-track {
+              background: #f1f1f1;
+              border-radius: 4px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb {
+              background: #c1c1c1;
+              border-radius: 4px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+              background: #a8a8a8;
+            }
+          `}} />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
